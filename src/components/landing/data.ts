@@ -26,7 +26,7 @@ export const stack = [
   { text: "Your nutrition system — The Pizza Protocol", bonus: false },
   { text: "Your habits coaching — Power Habits", bonus: false },
   { text: "Direct message access to me — Me In Your Corner", bonus: false },
-  { text: "Weekly 1:1 check-ins", bonus: false },
+  { text: "Weekly group check-ins", bonus: false },
   { text: "Video tutorials for every exercise", bonus: false },
   { text: "Video feedback on your lifts", bonus: false },
   { text: "Bonus: Eating out cheat sheet", bonus: true },
@@ -42,11 +42,9 @@ export const forYou = [
 ];
 
 export const notForYou = [
-  "Have all the time in the world to be in the gym",
-  "Are happy eating chicken & broccoli every day",
-  "Aren't willing to track your food (I'll teach you the fast & easy way)",
-  "Won't check-in with me regularly",
-  "Aren't prepared to be honest with yourself (and me)",
+  "Don't care about the long term. If you're just here for a quick fix, you're going to get bored of me real quick.",
+  "Are unwilling to learn how to track your food. Understanding food and energy is a non-negotiable part of what we're learning.",
+  "You want your life to revolve around the gym. We're talking 2-4 workouts per week. If you want to go every day, again, this isn't for you.",
 ];
 
 export const transformations = [

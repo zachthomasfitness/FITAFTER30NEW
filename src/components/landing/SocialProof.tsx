@@ -31,7 +31,7 @@ export function SocialProof({ className }: { className?: string }) {
           ))}
           <StarHalf className="size-3 fill-current" aria-hidden />
         </div>
-        <p className="mt-0.5 text-xs font-semibold text-stone-300">200+ men transformed</p>
+        <p className="mt-0.5 text-xs font-semibold text-stone-300">Trusted for over 10 years</p>
       </div>
     </div>
   );

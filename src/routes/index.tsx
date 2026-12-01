@@ -27,7 +27,7 @@ import { pillars, stack, forYou, notForYou, transformations } from "@/components
 
 const pillarIcons = [Dumbbell, Pizza, BatteryCharging, MessageCircle];
 
-const title = "Fit After 30 Blueprint";
+const title = "Fit After 30 Kickstart";
 const description =
   "For over 30's who feel exhausted, overworked and out of shape. Lose up to 10kg in 6 weeks, regain your energy and feel like the man again. Without giving up occasional takeaways or date nights.";
 
@@ -49,9 +49,9 @@ export const Route = createFileRoute("/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Product",
-          name: "Fit After 30 Blueprint",
+          name: "Fit After 30 Kickstart",
           description,
-          offers: { "@type": "Offer", price: "299", priceCurrency: "GBP" },
+          offers: { "@type": "Offer", price: "150", priceCurrency: "GBP" },
         }),
       },
     ],
@@ -97,13 +97,12 @@ function Index() {
             <br />
             <span className="relative inline-block px-2">
               <span className="absolute inset-0 -z-10 rounded-md bg-brand" />
-              <em className="italic text-brand-foreground">Blueprint</em>
+              <em className="italic text-brand-foreground">Kickstart</em>
             </span>
           </h1>
           <p className="font-alt mx-auto mt-6 max-w-lg text-base leading-relaxed tracking-tight text-foreground sm:text-xl">
-            Lose up to 10kg in 6 weeks, regain your energy and feel like{" "}
-            <em className="font-editorial font-bold text-brand italic">the man</em> again. Without
-            giving up occasional takeaways or date nights.
+            The 6 week programme for becoming an everyday badass. Lose the weight, keep it off, and
+            feel incredible, without your life revolving around the gym.
           </p>
 
           {/* VSL placeholder */}
@@ -115,14 +114,14 @@ function Index() {
                   aria-hidden
                 />
               </div>
-              <p className="text-sm text-muted-foreground">Video coming soon</p>
+              <p className="text-sm text-muted-foreground">VSL to come but has been scripted.</p>
             </div>
           </div>
 
-          <CtaButton label="Start Your 6 Weeks" className="mt-10" align="center" />
+          <CtaButton label="Let's begin" className="mt-10" align="center" />
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            {["6 Week Programme", "Money-Back Guarantee", "Weekly 1:1 Check-Ins"].map((item) => (
+            {["6 Week Programme", "Money-Back Guarantee", "Weekly Group Check-Ins"].map((item) => (
               <span key={item} className="flex items-center gap-1.5 text-sm text-muted-foreground">
                 <Check className="size-4 shrink-0 text-brand" aria-hidden />
                 {item}
@@ -186,9 +185,9 @@ function Index() {
           </Card>
 
           <p className="mx-auto mt-8 max-w-xl text-center text-base leading-relaxed text-foreground sm:text-lg">
-            This is the exact exhaustion loop the men I work with go through. But just like every
+            This is the exact exhaustion loop the clients I work with go through. But just like every
             bad decision fuelled the next, better decisions build positive momentum - and that
-            momentum will fuel the man you're going to become.
+            momentum will fuel the badass you're going to become.
           </p>
         </Section>
         <Curve to="ink" />
@@ -205,11 +204,19 @@ function Index() {
             {pillars.map((p, i) => {
               const Icon = pillarIcons[i];
               const withPhoto = p.title === "The Efficiency Method";
+              const fadedBg: Record<string, string> = {
+                "The Pizza Protocol":
+                  "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=60",
+                "Power Habits":
+                  "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&q=60",
+                "Me In Your Corner":
+                  "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=60",
+              }[p.title];
               return (
                 <Card
                   key={p.title}
                   className={`relative min-h-[220px] p-5 hover:-translate-y-1 sm:p-6 ${
-                    withPhoto ? "isolate overflow-hidden" : ""
+                    withPhoto || fadedBg ? "isolate overflow-hidden" : ""
                   }`}
                 >
                   {withPhoto ? (
@@ -226,6 +233,20 @@ function Index() {
                         className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-background/95 via-background/75 to-background/30"
                       />
                     </>
+                  ) : fadedBg ? (
+                    <>
+                      <img
+                        src={fadedBg}
+                        alt=""
+                        aria-hidden
+                        loading="lazy"
+                        className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover blur-[2px] scale-110"
+                      />
+                      <div
+                        aria-hidden
+                        className="pointer-events-none absolute inset-0 -z-10 bg-background/90"
+                      />
+                    </>
                   ) : null}
                   <div className="flex items-center gap-2.5">
                     <span className="flex size-9 shrink-0 items-center justify-center rounded-2xl bg-brand">
@@ -240,7 +261,7 @@ function Index() {
                   </h3>
                   <p
                     className={`mt-2 text-sm leading-[1.55] text-muted-foreground ${
-                      withPhoto ? "text-balance" : ""
+                      withPhoto || fadedBg ? "text-balance" : ""
                     }`}
                   >
                     {p.body}
@@ -280,7 +301,7 @@ function Index() {
                 And I'm confident enough in what I do that this decision should be a no-brainer.
               </p>
             </div>
-            <CtaButton label="Start Your 6 Weeks" className="mt-5" align="center" />
+            <CtaButton label="Let's begin" className="mt-5" align="center" />
           </div>
         </Section>
         <Curve to="ink" />
@@ -289,9 +310,8 @@ function Index() {
       {/* VALUE STACK — dark */}
       <div className="theme-dark bg-background text-foreground">
         <Section>
-          <Eyebrow>The Value Stack</Eyebrow>
           <SectionTitle>
-            What you get inside the <Mark>Blueprint</Mark>
+            What you get inside the <Mark>Kickstart</Mark>
           </SectionTitle>
 
           <div className="mt-10 overflow-hidden rounded-[2rem] border border-border bg-surface">
@@ -325,18 +345,18 @@ function Index() {
             <div className="border-t border-border bg-background px-6 py-8 text-center">
               <p className="font-editorial text-4xl leading-none tracking-[-0.02em] text-foreground sm:text-5xl">
                 <span className="mr-4 align-middle text-2xl text-muted-foreground/70 line-through sm:text-3xl">
-                  £399
+                  £249
                 </span>
-                <span className="text-brand">£299</span>
+                <span className="text-brand">£150</span>
               </p>
               <p className="mt-3 text-[0.7rem] font-semibold tracking-[0.28em] text-muted-foreground uppercase">
                 For the full 6 weeks
               </p>
               <p className="mx-auto mt-5 max-w-md leading-[1.75] text-muted-foreground">
-                Most online coaches charge £200-£300 a month for less than half of this. £299 is the
-                founding price. When the first group's results are in, it goes to £399.
+                Most online coaches charge £200-£300 a month for less than half of this. £150 is the
+                founding price. When the first group's results are in, it goes to £249.
               </p>
-              <CtaButton label="Start Your 6 Weeks" className="mt-8" align="center" />
+              <CtaButton label="Let's begin" className="mt-8" align="center" />
             </div>
           </div>
         </Section>
@@ -350,27 +370,30 @@ function Index() {
             Is this <Mark>for you?</Mark>
           </SectionTitle>
           <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
-            <Card>
-              <Pill className="bg-brand text-brand-foreground border-transparent">
+            <Card className="border-[oklch(0.6_0.16_150)]/25">
+              <Pill className="border-[oklch(0.6_0.16_150)]/40 bg-[oklch(0.6_0.16_150)]/15 text-[oklch(0.6_0.16_150)]">
                 <Check className="size-3.5" aria-hidden /> Yes, if you
               </Pill>
               <ul className="mt-6 space-y-4">
                 {forYou.map((line) => (
                   <li key={line} className="flex gap-3 leading-relaxed text-foreground">
-                    <Check className="mt-1 size-[1.05rem] shrink-0 text-brand-strong" aria-hidden />
+                    <Check
+                      className="mt-1 size-[1.05rem] shrink-0 text-[oklch(0.6_0.16_150)]"
+                      aria-hidden
+                    />
                     <span>{line}</span>
                   </li>
                 ))}
               </ul>
             </Card>
-            <Card>
-              <Pill className="bg-background">
+            <Card className="theme-dark border-destructive/25 bg-surface text-foreground">
+              <Pill className="border-destructive/40 bg-destructive/15 text-destructive">
                 <X className="size-3.5" aria-hidden /> Not, if you
               </Pill>
               <ul className="mt-6 space-y-4">
                 {notForYou.map((line) => (
-                  <li key={line} className="flex gap-3 leading-relaxed text-muted-foreground">
-                    <X className="mt-1 size-[1.05rem] shrink-0 text-muted-foreground" aria-hidden />
+                  <li key={line} className="flex gap-3 leading-relaxed text-foreground/90">
+                    <X className="mt-1 size-[1.05rem] shrink-0 text-destructive" aria-hidden />
                     <span>{line}</span>
                   </li>
                 ))}
@@ -404,11 +427,11 @@ function Index() {
               sure you do do it.
             </p>
             <p>
-              £299 is the founding price. Once the first group's results are in, it goes to £399.
+              £150 is the founding price. Once the first group's results are in, it goes to £249.
             </p>
           </div>
           <CtaButton
-            label="Start Your 6 Weeks"
+            label="Let's begin"
             className="mt-10"
             align="center"
             note="Work with me for 6 weeks, and if you're not happy with your progress, I'll give you every penny back."
@@ -416,7 +439,7 @@ function Index() {
         </Section>
 
         <footer className="border-t border-border px-6 py-10 text-center text-[0.7rem] font-semibold tracking-[0.28em] text-muted-foreground uppercase">
-          6 Week Coaching Programme
+          Become an every day badass
         </footer>
       </div>
     </main>
