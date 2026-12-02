@@ -26,7 +26,7 @@ export const stack = [
   { text: "Your nutrition system — The Pizza Protocol", bonus: false },
   { text: "Your habits coaching — Power Habits", bonus: false },
   { text: "Direct message access to me — Me In Your Corner", bonus: false },
-  { text: "Weekly group check-ins", bonus: false },
+  { text: "Weekly 1:1 check-ins", bonus: false },
   { text: "Video tutorials for every exercise", bonus: false },
   { text: "Video feedback on your lifts", bonus: false },
   { text: "Bonus: Eating out cheat sheet", bonus: true },
@@ -42,19 +42,25 @@ export const forYou = [
 ];
 
 export const notForYou = [
-  "Don't care about the long term. If you're just here for a quick fix, you're going to get bored of me real quick.",
-  "Are unwilling to learn how to track your food. Understanding food and energy is a non-negotiable part of what we're learning.",
-  "You want your life to revolve around the gym. We're talking 2-4 workouts per week. If you want to go every day, again, this isn't for you.",
+  "Have all the time in the world to be in the gym",
+  "Are happy eating chicken & broccoli every day",
+  "Aren't willing to track your food (I'll teach you the fast & easy way)",
+  "Won't check-in with me regularly",
+  "Aren't prepared to be honest with yourself (and me)",
 ];
 
 export const transformations = [
   { name: "Callum", src: "/transformations/callum.jpg", outcome: "+10kg Muscle" },
-  { name: "Cian", src: "/transformations/cian.jpg", outcome: "-12kg" },
+  { name: "Immy", src: "/transformations/immy.webp", outcome: "-10kg" },
   { name: "Ed", src: "/transformations/ed.jpg", outcome: "-24kg" },
-  { name: "Eisa", src: "/transformations/eisa.jpg", outcome: "-40kg" },
+  { name: "Sarah", src: "/transformations/sarah.webp", outcome: "-15kg" },
   { name: "Henry", src: "/transformations/henry.jpg", outcome: "Body Fat 29% → 14%" },
-  { name: "Jag", src: "/transformations/jag.jpg", outcome: "+8kg Muscle" },
+  { name: "Lillian", src: "/transformations/lillian.jpg", outcome: "+5kg Muscle" },
   { name: "Jon", src: "/transformations/jon.jpg", outcome: "-19kg" },
+  { name: "Hollie", src: "/transformations/hollie.webp", outcome: "-11kg" },
+  { name: "Eisa", src: "/transformations/eisa.jpg", outcome: "-40kg" },
+  { name: "Cian", src: "/transformations/cian.jpg", outcome: "-12kg" },
+  { name: "Jag", src: "/transformations/jag.jpg", outcome: "+8kg Muscle" },
   { name: "Lawson", src: "/transformations/lawson.jpg", outcome: "-8kg" },
   { name: "Reuben", src: "/transformations/reuben.jpg", outcome: "-15kg" },
   { name: "Tom", src: "/transformations/tom.jpg", outcome: "-15kg" },
